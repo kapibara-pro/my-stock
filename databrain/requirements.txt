@@ -1,0 +1,7 @@
+Flask>=3.0
+python-dotenv>=1.0
+akshare>=1.12
+tushare>=1.4
+# LLM providers (install whichever you use)
+# openai>=1.30
+# anthropic>=0.28

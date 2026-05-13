@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-slate-200 selection:bg-primary/30;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-default p-4 transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-default transition-all;
+  }
+
+  .text-number {
+    @apply font-mono;
+  }
+  
+  .text-up {
+    @apply text-success;
+  }
+  
+  .text-down {
+    @apply text-danger;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-slate-600 transition-colors;
+  }
+
+  .ai-gradient-border {
+    position: relative;
+    border: 1px solid transparent;
+    background: linear-gradient(theme('colors.surface'), theme('colors.surface')) padding-box,
+                linear-gradient(135deg, theme('colors.primary'), #a855f7) border-box;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px rgba(59, 130, 246, 0.2);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+  }
+}

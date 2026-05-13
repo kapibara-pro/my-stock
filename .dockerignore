@@ -1,0 +1,50 @@
+# ── Version control ──────────────────────────────────────────────────────────
+.git
+.gitignore
+.gitattributes
+
+# ── IDE / editor ─────────────────────────────────────────────────────────────
+**/.idea
+**/.vscode
+**/*.iml
+
+# ── Node.js ──────────────────────────────────────────────────────────────────
+frontend/node_modules
+frontend/.npm
+.npm-cache
+
+# ── Python ───────────────────────────────────────────────────────────────────
+databrain/venv
+databrain/__pycache__
+databrain/**/__pycache__
+databrain/**/*.pyc
+databrain/**/*.pyo
+databrain/.pytest_cache
+
+# ── SQLite database (large, mounted at runtime via /data volume) ──────────────
+databrain/stock_metadata.sqlite3
+
+# ── Go build artifacts ────────────────────────────────────────────────────────
+backend/bin
+backend/tmp
+
+# ── Frontend build output (built inside Docker) ───────────────────────────────
+frontend/dist
+
+# ── Environment files (secrets) ──────────────────────────────────────────────
+**/.env
+**/.env.*
+!databrain/env.example
+
+# ── Docker files themselves (not needed in build context) ────────────────────
+docker-compose*.yml
+deploy.sh
+
+# ── Documentation & prompt files ─────────────────────────────────────────────
+prompt/
+*.md
+!frontend/README.md
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store

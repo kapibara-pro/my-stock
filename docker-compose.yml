@@ -1,0 +1,47 @@
+# docker-compose.yml — convenience wrapper for my-stock single-image deployment
+# Usage:
+#   docker compose up -d          # build (if needed) and start
+#   docker compose up -d --build  # force rebuild
+#   docker compose logs -f        # tail all logs
+#   docker compose down           # stop and remove container
+
+services:
+  my-stock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: my-stock:latest
+    container_name: my-stock
+    restart: unless-stopped
+
+    ports:
+      - "80:80"         # Nginx → SPA + API proxy
+      # Uncomment to expose internal services directly (dev/debug only):
+      # - "5000:5000"   # Databrain Flask
+      # - "8080:8080"   # Go backend
+
+    volumes:
+      # Persist SQLite database and runtime .env across container restarts.
+      # Pre-seed: copy stock_metadata.sqlite3 into ./data/ before first start.
+      - ./data:/data
+
+    environment:
+      TZ: Asia/Shanghai
+      # Override any databrain env var here; they take precedence over /data/.env
+      # TUSHARE_TOKEN: "your_token_here"
+      # STOCK_DATA_PROVIDER: akshare
+      # ENABLE_SCHEDULED_TASKS: "1"
+      # FLASK_DEBUG: "0"
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
